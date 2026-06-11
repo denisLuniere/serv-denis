@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Criação de Sites — 3 Variações Futuristas com Seções Fullscreen | Denis Luniere</title>
+  <meta name="description" content="Protótipo com 3 temas (dark, glass e sunrise) + Neon, seções em tela cheia com snap, herói futurista, menus com efeitos e simulação de commits com gráfico. Fundo animado (3 imagens) — no dark apenas no hero." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=SIUgAAM-khqqF7aZTy1Er-qgiLEDI2LIqXpQUKqPS4ii0VfX-PC5j5x3DzfrGRNvbUsu35kDzZR6qqhInyXRg4TRIIUMpcTRQG2VYC2rmn1A76oStdHdtfFppz6O2J6mkf-b_57f2DllBGQCSC52SltR0gIJdURazSlBgpOyAGsGmkyhX1Xa9jRBP7_4K2cldaIG7FgjNHvjRy6XUWL_J65J6vIzUtvvvl1ccnAr3TOW9tML1TcX5RDDmalmyN6Kc4SnUb6UzAkalk6z7thmXw" charset="UTF-8"></script></head>
+<body class="theme-v1">
+  <!-- Neon background layers (theme v4) -->
+  <div class="neon-layer neon-bg"></div>
+  <div class="neon-layer neon-grid"></div>
+  <div id="neonParticles" class="neon-layer neon-particles"></div>
+  
+  <!-- Fundo global animado (aparece no site todo em v2/v3; some no dark) -->
+  <div class="bg-cycle global" aria-hidden="true">
+    <span class="frame f1"></span>
+    <span class="frame f2"></span>
+    <span class="frame f3"></span>
+  </div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <span class="avatar-wrap"><img class="avatar" id="avatarImg" alt="Foto de Denis Luniere" loading="lazy" referrerpolicy="no-referrer"/></span>
+        <span class="dot"></span> Denis Luniere — Freelancer
+      </div>
+      <nav class="links">
+        <div class="switcher" role="tablist" aria-label="Variações de tema">
+          <button role="tab" id="t1" aria-pressed="true">Dark</button>
+          <button role="tab" id="t2" aria-pressed="false">Glass</button>
+          <button role="tab" id="t3" aria-pressed="false">Sunrise</button>
+          <button role="tab" id="t4" aria-pressed="false">Neon</button>
+        </div>
+        <div class="menu">
+          <a class="top" href="#credenciais" aria-haspopup="true" aria-expanded="false">Serviços</a>
+          <div class="drop glass" role="menu" aria-label="Serviços">
+            <span class="hint">Escolha um serviço:</span>
+            <a href="#credenciais" role="menuitem" data-slide="0">Sites & Landings</a>
+            <a href="#credenciais" role="menuitem" data-slide="1">Sistemas Web (Nuvem)</a>
+            <a href="#credenciais" role="menuitem" data-slide="2">Desktop</a>
+            <a href="#credenciais" role="menuitem" data-slide="3">Apps</a>
+            <a href="#credenciais" role="menuitem" data-slide="4">E-commerce</a>
+            <a href="#credenciais" role="menuitem" data-slide="5">Chat-bot</a>
+          </div>
+          <div class="ribbon sunrise" aria-hidden="true">
+            <a href="#credenciais" data-slide="0">Sites & Landings</a>
+            <a href="#credenciais" data-slide="1">Sistemas Web</a>
+            <a href="#credenciais" data-slide="2">Desktop</a>
+            <a href="#credenciais" data-slide="3">Apps</a>
+            <a href="#credenciais" data-slide="4">E-commerce</a>
+            <a href="#credenciais" data-slide="5">Chat-bot</a>
+          </div>
+        </div>
+        <div class="menu">
+          <a class="top" href="#processo" aria-haspopup="true" aria-expanded="false">Processo</a>
+          <div class="drop glass" role="menu" aria-label="Processo">
+            <span class="hint">Etapas:</span>
+            <a href="#briefing" role="menuitem">Briefing</a>
+            <a href="#prototipo" role="menuitem">Protótipo</a>
+            <a href="#implementacao" role="menuitem">Implementação</a>
+          </div>
+          <div class="ribbon sunrise" aria-hidden="true">
+            <a href="#briefing">Briefing</a>
+            <a href="#prototipo">Protótipo</a>
+            <a href="#implementacao">Implementação</a>
+          </div>
+        </div>
+        <div class="menu">
+          <a class="top" href="#planos" aria-haspopup="true" aria-expanded="false">Planos</a>
+          <div class="drop glass" role="menu" aria-label="Planos">
+            <a href="#essencial" role="menuitem">Essencial</a>
+            <a href="#profissional" role="menuitem">Profissional</a>
+            <a href="#premium" role="menuitem">Premium</a>
+          </div>
+          <div class="ribbon sunrise" aria-hidden="true">
+            <a href="#essencial">Essencial</a>
+            <a href="#profissional">Profissional</a>
+            <a href="#premium">Premium</a>
+          </div>
+        </div>
+        <a class="top btn" href="#contato">Orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO (Tela 1) -->
+  <section id="inicio" class="screen">
+    <!-- Fundo animado local (só para o dark) -->
+    <div class="bg-cycle local" aria-hidden="true">
+      <span class="frame f1"></span>
+      <span class="frame f2"></span>
+      <span class="frame f3"></span>
+    </div>
+
+    <div class="container hero">
+      <!-- Coluna ESQUERDA -->
+      <div class="card pad flat on-image stagger" data-reveal>
+        <span class="eyebrow"><span class="mini"></span> Engenharia de Software</span>
+        <h1>Desenvolvo <span style="background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent">soluções sistêmicas</span>.</h1>
+        <div class="chips" aria-label="Exemplos de entregas">
+          <span class="chip">Sites & Landings</span>
+          <span class="chip">Sistemas Web (Nuvem)</span>
+          <span class="chip">Desktop</span>
+          <span class="chip">Apps</span>
+          <span class="chip">E-commerce</span>
+          <span class="chip">Chat-bot</span>
+        </div>
+        <div class="pills" aria-label="Principais tecnologias">
+          <span class="pill">React</span>
+          <span class="pill">Angular</span>
+          <span class="pill">Node.js</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">Java</span>
+          <span class="pill">Python</span>
+          <span class="pill">PL/SQL</span>
+          <span class="pill">MySQL</span>
+        </div>
+        <p class="lead">Do briefing à publicação: arquitetura, performance, SEO e integrações. Código versionado e entregas incrementais.</p>
+        <div style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap">
+          <a class="btn" href="#contato">Solicitar orçamento</a>
+          <a class="btn ghost" href="#credenciais">Ver serviços</a>
+          <a class="btn ghost" href="https://denisluniere.github.io/" target="_blank" rel="noopener">Ver currículo</a>
+        </div>
+        <div class="list" style="margin-top:12px">
+          <span>⚡ Lighthouse 90+</span> • <span>🔒 DNS/SSL</span> • <span>📈 SEO on-page</span> • <span>🧩 Integrações</span>
+        </div>
+      </div>
+
+      <!-- Coluna DIREITA: visual + commits + gráfico -->
+      <div class="card hero-visual" data-reveal>
+        <canvas class="fx" id="fx"></canvas>
+        <div class="grid-overlay"></div>
+        <div class="ring" style="animation-duration: 22s"></div>
+        <div class="ring" style="animation-duration: 16s"></div>
+
+        <div class="commit-panel stagger-sm" data-reveal aria-live="polite">
+          <div class="cp-top">
+            <div class="live"><span class="live-dot"></span> Acompanhamento em tempo real</div>
+            <div class="cp-sub">Commits • PRs • Prévia de deploy</div>
+          </div>
+          <div class="cp-header">Repo: <span style="opacity:.9">cliente-site</span> <span class="hash">main</span></div>
+          <ul class="cp-list" id="cpList"></ul>
+          <div class="cp-chart">
+            <svg viewBox="0 0 360 140" aria-label="Evolução de commits">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path id="spark-area" d="" fill="url(#g1)" stroke="none"></path>
+              <path id="sparkline" d="" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
+              <circle id="spark-last" r="3.5" fill="currentColor" cx="0" cy="0"></circle>
+            </svg>
+            <div class="time" id="lastUpd" style="display:flex; justify-content:space-between; align-items:center; gap:8px">
+              <span>commits/semana (gráfico)</span>
+              <span>atualiza a cada etapa • <span class="hash" id="updTime">agora</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">▼ role para ver mais</div>
+  </section>
+  
+  <!-- SERVIÇOS (Tela 2) -->
+  <section id="credenciais" class="screen">
+    <div class="container">
+      <h2 class="section-title" data-reveal>Serviços</h2>
+      <div class="carousel" data-reveal>
+        <div class="track" id="svcTrack">
+          <!-- Sites & Landings -->
+          <article class="card pad svc-card">
+            <h3>Sites & Landings</h3>
+            <p class="lead svc-desc">Páginas de alta conversão focadas em resultado: copy, SEO e performance 90+ no Lighthouse.</p>
+            <div class="svc-media">
+              <img class="big" src="https://saeva.com.br/assets/img/about/criacao-de-lp.jpg" alt="Design de landing page moderna com alta conversão">
+              <img src="https://neilpatel.com/wp-content/uploads/2016/07/exemplo-de-landing-pages.jpeg" alt="Exemplos de landing pages otimizadas">
+              <img src="https://herospark.com/blog/wp-content/uploads/sites/6/2023/11/Funnels-Mockup-1-912x1024.png" alt="Funil de conversão com landing page">
+            </div>
+            <ul class="list"><li>Estrutura de conversão (AIDA)</li><li>Formulários / WhatsApp</li><li>Publicação estática rápida</li></ul>
+          </article>
+
+          <!-- Sistemas Web (Nuvem) -->
+          <article class="card pad svc-card">
+            <h3>Sistemas Web (Nuvem)</h3>
+            <p class="lead svc-desc">Aplicações sob medida, escaláveis e seguras: APIs, autenticação e dashboards.</p>
+            <div class="svc-media">
+              <img class="big" src="https://flowti.com.br/storage/blog/1810252024032165fc78115c6a4.png" alt="Arquitetura de sistema web em nuvem">
+              <img src="https://webposto-blog.s3.amazonaws.com/wp-content/uploads/2023/06/22105309/ERP-Nuvem-1.jpg" alt="Sistema ERP na nuvem">
+              <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop" alt="Dashboard web com métricas">
+            </div>
+            <ul class="list"><li>Node.js • REST/GraphQL</li><li>Autenticação e RBAC</li><li>Deploy em Vercel/Cloudflare</li></ul>
+          </article>
+
+          <!-- Desktop -->
+          <article class="card pad svc-card">
+            <h3>Desktop</h3>
+            <p class="lead svc-desc">Apps de mesa para Windows/macOS com atualização automática e integração local.</p>
+            <div class="svc-media">
+              <img class="big" src="https://mecaluxbr.cdnwm.com/instalacao-easy-wms-on-premise-vs-saas.1.0.jpg?imdensity=1&imwidth=1024" alt="Sistema desktop on-premise vs nuvem">
+              <img src="https://www.ipmarket.com.br/wp-content/uploads/2024/03/Software-de-Gerenciamento-de-Redes-Intelbras-INC-ON-PREMISE-324x324.png" alt="Software desktop de gerenciamento">
+              <img src="http://landix.com.br/wp-content/uploads/2021/10/Blogposts-On-Premise.png" alt="Arquitetura on-premise desktop">
+            </div>
+            <ul class="list"><li>Electron/Tauri</li><li>Integrações locais</li><li>Instalador assinado</li></ul>
+          </article>
+
+          <!-- Apps -->
+          <article class="card pad svc-card">
+            <h3>Apps</h3>
+            <p class="lead svc-desc">Experiências móveis fluidas (PWA/ híbridas) com push, câmera e offline-first.</p>
+            <div class="svc-media">
+              <img class="big" src="https://appsistemas.com.br/_next/image/?url=https%3A%2F%2Fcloud8p.s3.sa-east-1.amazonaws.com%2Fuploads%2F19%2F11-11-2022%2Fmd-ij5u7-2-cel-mockup-2.png&w=1920&q=75" alt="Sistema mobile app responsivo">
+              <img src="https://www.zenfisio.com/img/recursos/sistema-responsivo-acesso-desktop-celular-tablet.jpg" alt="App responsivo multi-dispositivo">
+              <img src="http://uplaces.com.br/wp-content/uploads/2020/08/catalog-online-1024x527-1.png" alt="Catálogo online mobile">
+            </div>
+            <ul class="list"><li>PWA / Capacitor</li><li>Push e background sync</li><li>Publicável na loja</li></ul>
+          </article>
+
+          <!-- E-commerce -->
+          <article class="card pad svc-card">
+            <h3>E-commerce</h3>
+            <p class="lead svc-desc">Loja completa com checkout, meios de pagamento e catálogo administrável.</p>
+            <div class="svc-media">
+              <img class="big" src="https://www.nextsoftware.com.br/images/nextcommerce-01.jpg" alt="Sistema e-commerce completo">
+              <img src="http://www.agenciaeplus.com.br/wp-content/uploads/2017/06/erp-icons.png" alt="Integração ERP e-commerce">
+              <img src="https://www.linx.com.br/app/uploads/2022/02/Group-53.png" alt="Plataforma de e-commerce Linx">
+            </div>
+            <ul class="list"><li>PagSeguro/Stripe/Mercado Pago</li><li>Frete e cálculo de taxa</li><li>SEO para catálogo</li></ul>
+          </article>
+
+          <!-- Chat-bot -->
+          <article class="card pad svc-card">
+            <h3>Chat-bot</h3>
+            <p class="lead svc-desc">Atendimento inteligente com IA: captação de leads, FAQ e integrações.</p>
+            <div class="svc-media">
+              <img class="big" src="https://chiefofdesign.com.br/wp-content/uploads/2024/12/image-3.png" alt="Sistema de chatbot inteligente">
+              <img src="https://loglabdigital.com.br/wp-content/uploads/2024/08/Chatbots-para-pequenas-empresas-scaled-1.jpg" alt="Chatbot para pequenas empresas">
+              <img src="https://botatende.com.br/wp-content/uploads/2023/11/Funcionamento-dos-Chatbots.webp" alt="Funcionamento de chatbots inteligentes">
+            </div>
+            <ul class="list"><li>Leads para WhatsApp/CRM</li><li>Treinável com seu conteúdo</li><li>Widget pronto para embutir</li></ul>
+          </article>
+        </div>
+        <div class="nav">
+          <button class="arrow" id="svcPrev" aria-label="Anterior">‹</button>
+          <button class="arrow" id="svcNext" aria-label="Próximo">›</button>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">▼ próxima sessão</div>
+  </section>
+
+  <!-- PROCESSO (Tela 3) -->
+  <section id="processo" class="screen">
+    <div class="container">
+      <div class="grid3">
+        <div class="card pad" data-reveal id="briefing"><h2>Briefing</h2><p class="lead">Objetivo, público e referências.</p></div>
+        <div class="card pad" data-reveal id="prototipo"><h2>Protótipo</h2><p class="lead">Estrutura de conversão e identidade visual.</p></div>
+        <div class="card pad" data-reveal id="implementacao"><h2>Implementação</h2><p class="lead">Código limpo, SEO e integrações. Publicação estática.</p></div>
+      </div>
+    </div>
+    <div class="scroll-hint">▼ planos</div>
+  </section>
+
+  <!-- PLANOS (Tela 4) -->
+  <section id="planos" class="screen">
+    <div class="container">
+      <div class="grid3">
+        <div class="card pad" data-reveal id="essencial">
+          <h2>Essencial</h2>
+          <p class="lead">Hero, serviços, CTA, WhatsApp/Maps, publicação estática.</p>
+        </div>
+        <div class="card pad" data-reveal id="profissional">
+          <h2>Profissional</h2>
+          <p class="lead">+ Galeria/Depoimentos/Agenda e SEO on-page.</p>
+        </div>
+        <div class="card pad" data-reveal id="premium">
+          <h2>Premium</h2>
+          <p class="lead">+ Seções extras, integrações e suporte 30 dias.</p>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">▼ contato</div>
+  </section>
+
+  <!-- CONTATO (Tela 5) -->
+  <section id="contato" class="screen">
+    <div class="container">
+      <div class="grid2">
+        <div class="card pad" data-reveal>
+          <h2>Vamos conversar</h2>
+          <p class="lead">Envie uma mensagem e receba uma proposta enxuta.</p>
+          <div>
+            <label for="msg">Mensagem</label>
+            <textarea id="msg" rows="5" placeholder="Olá, preciso de um site para [segmento] com [objetivo]" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--border);color:var(--text)"></textarea>
+
+            <!-- WhatsApp com ícone (sem palavra "Chamar") -->
+            <button
+              class="btn"
+              type="button"
+              aria-label="Enviar via WhatsApp"
+              onclick="window.open('https://wa.me/5541997731213?text='+encodeURIComponent(document.getElementById('msg').value),'_blank')"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.7 0 .53 5.17.53 11.53c0 2.03.53 4.01 1.55 5.77L0 24l6.87-2a11.53 11.53 0 0 0 5.18 1.25h.01c6.35 0 11.52-5.17 11.52-11.52c0-3.08-1.2-5.98-3.56-8.25m-8.47 18.13h-.01a9.56 9.56 0 0 1-4.87-1.33l-.35-.2l-4.08 1.18l1.2-3.99l-.22-.37a9.55 9.55 0 0 1-1.45-5.08C2.47 6.3 6.77 2 12.05 2c2.59 0 5.02 1.01 6.85 2.84a9.57 9.57 0 0 1 2.83 6.78c0 5.28-4.3 9.99-9.68 9.99m5.39-7.16c-.29-.15-1.7-.84-1.96-.93c-.26-.1-.45-.15-.64.14c-.19.29-.74.93-.9 1.12c-.17.19-.33.21-.62.08c-.29-.14-1.21-.45-2.3-1.43c-.85-.76-1.42-1.7-1.59-1.99c-.17-.29-.02-.45.13-.6c.14-.14.29-.33.43-.49c.14-.17.19-.29.29-.48c.1-.19.05-.36-.02-.51c-.08-.14-.64-1.55-.88-2.12c-.23-.56-.47-.49-.64-.5h-.55c-.19 0-.5.07-.76.36c-.26.29-1 1-1 2.44c0 1.44 1.03 2.83 1.17 3.02c.14.19 2.04 3.11 4.94 4.36c.69.3 1.23.48 1.65.62c.69.22 1.32.19 1.82.12c.56-.08 1.7-.69 1.94-1.36c.24-.67.24-1.25.17-1.36c-.07-.11-.26-.18-.55-.33Z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </button>
+
+            <!-- Botão E-mail -->
+            <button
+              class="btn ghost"
+              type="button"
+              aria-label="Enviar por e-mail"
+              onclick="
+                (function(){
+                  var m = document.getElementById('msg').value || '';
+                  var s = 'Contato via site';
+                  window.location.href =
+                    'mailto:denis.luiniere@gmail.com'
+                    + '?subject=' + encodeURIComponent(s)
+                    + '&body=' + encodeURIComponent(m);
+                })();
+              "
+              style="margin-left:8px"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4l-8 5l-8-5V6l8 5l8-5z"/>
+              </svg>
+              <span>E-mail</span>
+            </button>
+          </div>
+        </div>
+        <div class="card pad" data-reveal>
+          <h2>Entrega inclui</h2>
+          <ul class="list"><li>Arquivos + repositório (privado)</li><li>DNS/SSL e publicação</li><li>Guia de atualização</li><li>Checklist técnico final</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div>© <span id="y"></span> Denis Luniere — Curitiba/PR</div>
+      <div style="display:flex; gap:14px">
+        <a href="https://denisluniere.github.io" target="_blank" rel="noopener">Portfólio</a>
+        <a href="mailto:denis_luniere@hotmail.com">E-mail</a>
+        <a href="https://wa.me/5541997731213" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
